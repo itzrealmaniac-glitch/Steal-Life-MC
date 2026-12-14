@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEAL LIFE MC — Cracked Java 26.3 &amp; Bedrock Lifesteal</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08050f;
+      --surface: rgba(22, 13, 38, 0.78);
+      --border: rgba(166, 56, 224, 0.28);
+      --text: #f5f0ff;
+      --muted: #b5a6cf;
+      --red: #ff2e4c;
+      --purple: #9d2ce6;
+      --cyan: #38e8ff;
+      --green: #35e887;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Outfit", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 420px; height: 420px; background: #ff1e42; top: -120px; left: -100px; }
+    .orb-2 { width: 460px; height: 460px; background: #7b1fe0; bottom: -140px; right: -100px; }
+
+    nav, header, main, footer { position: relative; z-index: 1; }
+
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 46, 76, 0.45);
+      box-shadow: 0 0 14px rgba(157, 44, 230, 0.5);
+    }
+    .nav-links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    header {
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 2rem 1.25rem 2.75rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(25, 16, 44, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e4d8fa;
+      margin-bottom: 1.15rem;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f5b942;
+      box-shadow: 0 0 10px #f5b942;
+    }
+    .dot.online { background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .dot.offline { background: var(--red); box-shadow: 0 0 10px var(--red); }
+
+    .hero-logo-wrap {
+      position: relative;
+      width: min(290px, 72vw);
+      margin: 0.25rem auto 1rem;
+      display: grid;
+      place-items: center;
+    }
+    .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 46, 76, 0.42) 0%, rgba(157, 44, 230, 0.34) 48%, transparent 74%);
+      filter: blur(26px);
+      z-index: 0;
+    }
+    .hero-logo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      -webkit-mask-image: radial-gradient(circle at center, #000 56%, rgba(0, 0, 0, 0.72) 72%, transparent 94%);
+      mask-image: radial-gradient(circle at center, #000 56%, rgba(0, 0, 0, 0.72) 72%, transparent 94%);
+      filter: saturate(1.08) contrast(1.04) drop-shadow(0 14px 28px rgba(10, 4, 20, 0.75));
+      animation: logoFloat 4.8s ease-in-out infinite;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-family: "Silkscreen", monospace;
+      font-size: clamp(1.9rem, 5.4vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: 2px;
+      background: linear-gradient(95deg, #ff334b 0%, #ff7b54 32%, #b845ff 70%, #4de8ff 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(157, 44, 230, 0.35));
+    }
+
+    .subtitle {
+      margin: 1rem auto 1.85rem;
+      max-width: 610px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .connect-box {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff2e4c, #8e24e0);
+      box-shadow: 0 10px 26px rgba(182, 41, 168, 0.38);
+    }
+    .btn-dark {
+      background: rgba(31, 20, 52, 0.9);
+      border-color: rgba(166, 56, 224, 0.42);
+    }
+    .btn-dark:hover { background: rgba(48, 30, 82, 0.95); }
+
+    .meta-strip {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .chip {
+      padding: 0.3rem 0.72rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 4.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 2rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      background: rgba(24, 15, 41, 0.75);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, rgba(255, 46, 76, 0.24), rgba(157, 44, 230, 0.34));
+      border-color: rgba(204, 102, 255, 0.7);
+      color: #fff;
+    }
+
+    .panel { display: none; animation: fadeUp 0.25s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(206, 112, 255, 0.68);
+      box-shadow: 0 14px 32px rgba(20, 6, 40, 0.6);
+    }
+    .card-icon {
+      font-size: 1.55rem;
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .price-badge {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(53, 232, 135, 0.14);
+      border: 1px solid rgba(53, 232, 135, 0.4);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .rank-tag {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.92rem;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+    }
+    .tag-butcher {
+      background: linear-gradient(90deg, #ff2a2a, #9f1218, #550209);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .tag-glitched {
+      background: linear-gradient(90deg, #651d99, #b84dff, #4c1778);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: glitchShift 2.2s infinite;
+    }
+    @keyframes glitchShift {
+      0%, 92%, 100% { transform: translate(0, 0); text-shadow: none; }
+      94% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff2e4c; }
+      97% { transform: translate(2px, -1px); text-shadow: -2px 0 #38e8ff; }
+    }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+    .cmd-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--cyan);
+      font-size: 0.88rem;
+      background: rgba(56, 232, 255, 0.08);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1d1133;
+      border: 1px solid #a638e0;
+      color: #fff;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 10;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: #8c7ea6;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(166, 56, 224, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <nav>
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="Lifesteal MC 26.3 logo" />
+      <span>STEAL LIFE MC</span>
+    </div>
+    <div class="nav-links">
+      <a href="#explore" onclick="switchTab('features')">Features</a>
+      <a href="#explore" onclick="switchTab('ranks')">Ranks</a>
+      <a href="#explore" onclick="switchTab('kits')">Kits</a>
+      <a href="#explore" onclick="switchTab('commands')">Commands</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="status-pill">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Checking server status...</span>
+    </div>
+
+    <div class="hero-logo-wrap">
+      <img class="hero-logo" src="logo.png" alt="Lifesteal MC 26.3 emblem" />
+    </div>
+
+    <h1>STEAL LIFE MC</h1>
+    <p class="subtitle">
+      Cracked Java 26.3 &amp; Bedrock Lifesteal survival. Steal hearts, unlock ranks inside <code>/ranks</code>, claim tiered kits, and win the event-only Glitched kit.
+    </p>
+
+    <div class="connect-box">
+      <button class="btn btn-primary" onclick="copyValue(SERVER_IP, 'Copied IP: ' + SERVER_IP)">
+        IP: steallifemc.joinmc.world
+      </button>
+      <button class="btn btn-dark" onclick="copyValue(SERVER_PORT, 'Copied Port: ' + SERVER_PORT)">
+        Port: 19132
+      </button>
+    </div>
+
+    <div class="meta-strip">
+      <span class="chip">Java 26.3 + Bedrock (Geyser)</span>
+      <span class="chip">Cracked Friendly</span>
+      <span class="chip">Protected with /register &amp; /login</span>
+    </div>
+  </header>
+
+  <main id="explore">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="features" onclick="switchTab('features')">Server Features</button>
+      <button class="tab-btn" data-tab="ranks" onclick="switchTab('ranks')">Ranks</button>
+      <button class="tab-btn" data-tab="kits" onclick="switchTab('kits')">Kits</button>
+      <button class="tab-btn" data-tab="commands" onclick="switchTab('commands')">Player Commands</button>
+    </div>
+
+    <section id="panel-features" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <span class="card-icon">&#10084;&#65039;</span>
+          <h3>Lifesteal PvP</h3>
+          <p>Eliminate rivals to steal hearts, gear up with custom loadouts, and jump into the wild with <code>/rtp</code>.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#128176;</span>
+          <h3>Single-Currency /shop</h3>
+          <p>Buy and sell across Food, Building Blocks, Items, Tools &amp; Armor, Weapons, and Miscellaneous.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#127890;</span>
+          <h3>Ranks &amp; Kits</h3>
+          <p>Equip or unequip earned ranks inside <code>/ranks</code> and claim Starter, Food, Iron, Diamond, or event Glitched kits in <code>/kit</code>.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#128274;</span>
+          <h3>Account Security</h3>
+          <p>Password lock on every account with Floodgate prefixing so Java and Bedrock names never clash.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">&#9889;</span>
+          <h3>Hosting</h3>
+          <p>Hosted using PowerupStack featuring auto-start and other features!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-ranks" class="panel">
+      <div class="grid">
+        <div class="card">
+          <span class="rank-tag tag-butcher">[BUTCHER]</span>
+          <h3>20 Animal Kills</h3>
+          <p>Defeat 20 cows, sheep, or pigs, then equip or unequip your red-maroon tag anytime inside <code>/ranks</code>.</p>
+        </div>
+        <div class="card">
+          <span class="rank-tag tag-glitched">[GLITCHED]</span>
+          <h3>Event Winner Rank</h3>
+          <p>Awarded to winners of server tournaments, boss hunts, and races. Unlocks access to the Glitched kit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-kits" class="panel">
+      <div class="grid">
+        <div class="card">
+          <span class="price-badge">FREE &bull; 1x per player</span>
+          <h3>Starter Kit</h3>
+          <p>One-time starter gear claimed inside <code>/kit</code> to get going right after joining.</p>
+        </div>
+        <div class="card">
+          <span class="price-badge">$400</span>
+          <h3>Food Kit</h3>
+          <p>Restock your food supply anytime inside <code>/kit</code> before heading out to explore or fight.</p>
+        </div>
+        <div class="card">
+          <span class="price-badge">$14500</span>
+          <h3>Iron Kit</h3>
+          <p>Iron armor, tools, sword, shield, and food for early-game PvP and mining.</p>
+        </div>
+        <div class="card">
+          <span class="price-badge">$62600</span>
+          <h3>Diamond Kit</h3>
+          <p>Diamond armor, tools, and sword for PvP and mining.</p>
+        </div>
+        <div class="card">
+          <span class="rank-tag tag-glitched">GLITCHED KIT</span>
+          <h3>Requires [GLITCHED] Rank</h3>
+          <p>Exclusive kit unlocked for players holding the event-only Glitched rank.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-commands" class="panel">
+      <div class="cmd-list">
+        <div class="cmd-item"><code>/register &lt;pass&gt; &lt;pass&gt;</code><span>Lock your account on first join</span></div>
+        <div class="cmd-item"><code>/login &lt;pass&gt;</code><span>Sign in when returning</span></div>
+        <div class="cmd-item"><code>/shop</code><span>Buy &amp; sell items with currency</span></div>
+        <div class="cmd-item"><code>/sell</code><span>Sell items for currency</span></div>
+        <div class="cmd-item"><code>/kit</code><span>Claim Starter or buy gear kits</span></div>
+        <div class="cmd-item"><code>/ranks</code><span>Equip or unequip unlocked ranks</span></div>
+        <div class="cmd-item"><code>/rtp</code><span>Teleport to a random wild spot</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    NOT AN OFFICIAL MINECRAFT SERVER. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SERVER_IP = "steallifemc.joinmc.world";
+    const SERVER_PORT = "19132";
+
+    function copyValue(value, message) {
+      const showToast = (text) => {
+        const toast = document.getElementById("toast");
+        toast.textContent = text;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2100);
+      };
+
+      const fallbackCopy = () => {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        showToast(ok ? message : "Select & copy: " + value);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(() => {
+          showToast(message);
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === name);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.toggle("active", p.id === "panel-" + name);
+      });
+    }
+
+    fetch("https://mcsrvstat.us" + encodeURIComponent(SERVER_IP))
+      .then((r) => r.json())
+      .then((data) => {
+        const dot = document.getElementById("statusDot");
+        const text = document.getElementById("statusText");
+        if (data.online) {
+          dot.classList.add("online");
+          text.textContent = `Online • ${data.players?.online ?? 0}/${data.players?.max ?? 10} playing`;
+        } else {
+          dot.classList.add("offline");
+          text.textContent = "Sleeping — join with IP to auto-start";
+        }
+      })
+      .catch(() => {
+        document.getElementById("statusText").textContent = "Java 26.3 & Bedrock • Auto-start ready";
+      });
+
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let dots = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      dots = Array.from({ length: 38 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        s: Math.random() * 3 + 2,
+        vy: Math.random() * 0.45 + 0.15,
+        c: Math.random() > 0.5 ? "rgba(255,46,76,0.35)" : "rgba(166,56,224,0.38)"
+      }));
+    }
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.y -= d.vy;
+        if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+        ctx.fillStyle = d.c;
+        ctx.fillRect(d.x, d.y, d.s, d.s);
+      }
+      requestAnimationFrame(animate);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    animate();
+  </script>
+</body>
+</html>
